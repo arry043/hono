@@ -65,7 +65,7 @@ export class HTTPException extends Error {
    */
   getResponse(): Response {
     if (this.res) {
-      const newResponse = new Response(this.res.body, {
+      const newResponse = new Response(this.res.clone().body, {
         status: this.status,
         headers: this.res.headers,
       })
